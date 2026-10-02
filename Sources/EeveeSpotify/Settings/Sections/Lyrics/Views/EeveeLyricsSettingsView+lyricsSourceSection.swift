@@ -1,7 +1,10 @@
 import SwiftUI
 
 extension EeveeLyricsSettingsView {
-    private func lyricsSourceFooter() -> some View {
+    private static let spicyTemplateLinkText = "Spicy ESR template"
+    private static let spicyTemplateURL = "https://developers.spicylyrics.org/catalog/eeveespotifyreincarnated"
+
+    @ViewBuilder private func lyricsSourceFooter() -> some View {
         var text = "lyrics_source_description".localized
 
         text.append("\n\n")
@@ -13,7 +16,18 @@ extension EeveeLyricsSettingsView {
         text.append("\n\n")
         text.append("lyrics_additional_info".localized)
 
-        return Text(text)
+        if #available(iOS 15.0, *) {
+            var attributed = AttributedString(text)
+
+            if let range = attributed.range(of: Self.spicyTemplateLinkText),
+               let url = URL(string: Self.spicyTemplateURL) {
+                attributed[range].link = url
+            }
+
+            Text(attributed)
+        } else {
+            Text(text)
+        }
     }
     
     @ViewBuilder func lyricsSourceSection() -> some View {
