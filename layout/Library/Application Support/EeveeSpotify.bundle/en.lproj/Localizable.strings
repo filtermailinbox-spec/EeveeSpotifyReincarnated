@@ -305,4 +305,4 @@ categoriesTitle = "Categories";
 categoriesSectionTitle1 = "Per-category actions";
 categoriesSectionDeps1 = "Off = ignore. Show = draw on the bar only. Manual = prompt before skipping. Auto = skip silently.";
 
-debug_logging = "Debug Logging";
+debug_logging = "Enable Debug Logging";
