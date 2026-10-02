@@ -34,6 +34,7 @@ extension UserDefaults {
         }
     }
 
+
     static var patchType: EeveePatchType {
         get {
             if let rawValue = container.object(forKey: patchTypeKey) as? Int {
