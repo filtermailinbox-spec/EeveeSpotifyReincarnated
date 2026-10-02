@@ -36,10 +36,6 @@ extension UserDefaults {
     }
 
 
-    /// Gates writeDebugLog in Tweak.m — off by default, since it writes to
-    /// both NSLog and a temp file on every call and most people never need
-    /// to see it. Turned on for troubleshooting things like Liquid Glass not
-    /// picking up the right Spotify view.
     static var debugLoggingEnabled: Bool {
         get {
             container.object(forKey: debugLoggingEnabledKey) as? Bool ?? false
